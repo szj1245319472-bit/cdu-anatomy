@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbfa">
+  <title>System overview · CDU Anatomy</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to the demonstration</a>
+  <div class="page">
+    <p class="model-credit">
+      <span>Based on the official OCP model</span>
+      <span>Developed by ATARO &amp; GPT WITH ANATOMAY SKILL</span>
+    </p>
+    <nav class="catalogue" id="collection" aria-label="Core CDU components">
+      <a class="wordmark" href="#overview" aria-label="CDU Anatomy home">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8l13-4v16L5 24zM9 7v16M13 5v16M18 4l5 3v16l-5-3M5 8l5 3 13-4"/></svg>
+        <span>CDU Anatomy</span>
+      </a>
+      <button id="collection-toggle" class="collection-toggle" type="button" aria-controls="component-menu" aria-expanded="false">Components</button>
+      <div class="component-menu" id="component-menu">
+        <a class="overview-link" href="#overview" data-component="overview" aria-current="page">System overview</a>
+        <h2 class="collection-heading">Components</h2>
+        <ul class="component-list">
+          <li><a href="#plate-heat-exchanger" data-component="exchanger">Plate heat exchanger</a></li>
+          <li><a href="#pump" data-component="pump">Pump</a></li>
+          <li><a href="#filters" data-component="filters">Filters</a></li>
+          <li><a href="#expansion-tanks" data-component="tanks">Expansion tanks</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="overview" tabindex="-1">
+      <header class="introduction">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#collection" id="breadcrumb-collection">Components</a></li>
+            <li id="component-name" aria-current="page">System overview</li>
+          </ol>
+        </nav>
+        <h1>CDU system overview</h1>
+        <p class="model-name">OCP Deschutes CDU</p>
+      </header>
+
+      <div class="demonstration">
+        <figure class="iso-plate assembly-figure" aria-label="Interactive model of the assembled CDU">
+          <div class="viewer-toolbar">
+            <div class="viewer-actions" role="group" aria-label="Animation and view controls">
+              <button id="play" class="icon-button" type="button" aria-pressed="true" title="Pause animation (Space)">
+                <svg id="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
+                <span id="play-label">Pause</span>
+              </button>
+              <button id="reset" class="icon-button" type="button" title="Restore the complete CDU view (Home)">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.2 6.2 0 1 1 0 5M4 3v5h5"/></svg>
+                <span>Reset view</span>
+              </button>
+              <button id="explode" class="icon-button" type="button" aria-pressed="false" aria-controls="explode-controls exploded-details" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 6 7-3 7 3-7 3zM3 10l7 3 7-3M3 14l7 3 7-3"/></svg>
+                <span id="explode-label">Explode</span>
+              </button>
+            </div>
+            <label class="section-toggle" for="xray" hidden>
+              <input id="xray" type="checkbox" checked>
+              <span id="section-label">Thermal section</span>
+            </label>
+          </div>
+
+          <div id="explode-controls" class="explode-controls" hidden>
+            <label for="explode-amount">Separation <output id="explode-value" for="explode-amount">100%</output></label>
+            <input id="explode-amount" type="range" min="0" max="100" step="1" value="100" aria-describedby="figure-description">
+          </div>
+
+          <div class="route-controls pump-selector" id="pump-selector" role="group" aria-label="Select an installed pump" hidden>
+            <button type="button" data-pump="0" aria-pressed="true" disabled>Pump 1</button>
+            <button type="button" data-pump="1" aria-pressed="false" disabled>Pump 2</button>
+          </div>
+
+          <div class="route-controls filter-selector" id="filter-selector" role="group" aria-label="Select an installed filter" hidden>
+            <button type="button" data-filter-kind="bank" aria-pressed="true" disabled>Angle bank</button>
+            <button type="button" data-filter-kind="y" aria-pressed="false" disabled>Y-strainer</button>
+            <div id="filter-members" role="group" aria-label="Select an angle filter">
+              <span>Filter</span>
+              <button type="button" data-filter="0" aria-label="Angle filter 1" aria-pressed="true" disabled>1</button>
+              <button type="button" data-filter="1" aria-label="Angle filter 2" aria-pressed="false" disabled>2</button>
+              <button type="button" data-filter="2" aria-label="Angle filter 3" aria-pressed="false" disabled>3</button>
+              <button type="button" data-filter="3" aria-label="Angle filter 4" aria-pressed="false" disabled>4</button>
+            </div>
+          </div>
+
+          <div class="route-controls" id="pipe-controls" role="group" aria-label="Highlight a pipe route on the CDU" hidden>
+            <button type="button" data-trace="all" aria-pressed="false" disabled>All pipes</button>
+            <button type="button" data-trace="primary-in" aria-pressed="false" disabled>Primary in</button>
+            <button type="button" data-trace="primary-out" aria-pressed="false" disabled>Primary out</button>
+            <button type="button" data-trace="secondary-in" aria-pressed="false" disabled>Secondary in</button>
+            <button type="button" data-trace="secondary-out" aria-pressed="false" disabled>Secondary out</button>
+          </div>
+
+          <div class="route-controls filter-selector tank-selector" id="tank-selector" role="group" aria-label="Inspect a reconstructed vessel" hidden>
+            <button type="button" data-tank="-1" aria-pressed="true" disabled>All vessels</button>
+            <button type="button" data-tank="0" aria-pressed="false" disabled>2 gal</button>
+            <button type="button" data-tank="1" aria-pressed="false" disabled>13 gal</button>
+            <button type="button" data-tank="2" aria-pressed="false" disabled>5 gal reservoir</button>
+          </div>
+
+          <div id="stage" class="stage" role="group" aria-label="Assembled CDU with animated heat transfer">
+            <div class="loading" id="loading" role="status">
+              <span class="loader-line" aria-hidden="true"></span>
+              <span id="loading-text">Loading the complete CDU…</span>
+            </div>
+            <div class="webgl-fallback" id="fallback" hidden>
+              <p>The 3D view could not start.</p>
+              <span>Open this page in a browser that supports WebGL.</span>
+              <button id="retry" class="text-link" type="button">Reload model</button>
+            </div>
+          </div>
+
+          <div class="camera-bar">
+            <div class="angle-controls" role="group" aria-label="Whole CDU camera angle">
+              <button type="button" data-angle="overview" aria-pressed="true">Assembly</button>
+              <button type="button" data-angle="iso" aria-pressed="false" hidden>Isometric</button>
+              <button type="button" data-angle="service" aria-pressed="false">Service</button>
+              <button type="button" data-angle="ports" aria-pressed="false" title="Face the four exchanger connections">Ports</button>
+              <button type="button" data-angle="rear" aria-pressed="false">Rear</button>
+              <button type="button" data-angle="pump" aria-pressed="false" hidden>Assembly</button>
+              <button type="button" data-angle="pump-detail" aria-pressed="false" hidden>Pump detail</button>
+              <button type="button" data-angle="filters" aria-pressed="false" hidden>Assembly</button>
+              <button type="button" data-angle="filter-detail" aria-pressed="false" hidden>Filter detail</button>
+              <button type="button" data-angle="tanks" aria-pressed="false" hidden>Assembly</button>
+              <button type="button" data-angle="tank-detail" aria-pressed="false" hidden>Tank detail</button>
+            </div>
+            <p class="view-hint">
+              <span class="mouse-hint">Drag to rotate · Scroll to zoom · Hover to highlight · Click for details</span>
+              <span class="touch-hint">Drag to rotate · Pinch to zoom · Tap a part</span>
+            </p>
+          </div>
+
+          <figcaption>
+            <div class="figure-caption">
+              <ul class="legend" aria-label="Thermal section legend">
+                <li><span class="legend-cool" aria-hidden="true"></span>Primary · Facility</li>
+                <li><span class="legend-hot" aria-hidden="true"></span>Secondary · IT</li>
+                <li><span class="legend-heat" aria-hidden="true"></span>Heat through steel</li>
+              </ul>
+              <span id="stage-readout" data-readout>Loading</span>
+            </div>
+            <p class="figure-description" id="figure-description">Assembly shows the exchanger, filter bank and pump together. Switch to Rear for the Y-strainer and expansion tanks.</p>
+          </figcaption>
+        </figure>
+
+        <section class="explanation" aria-labelledby="effects-title">
+          <div id="exploded-details" hidden>
+            <div class="effects-heading">
+              <h2 id="explode-title">Assembly groups</h2>
+              <button type="button" id="explode-clear" disabled>Clear selection</button>
+            </div>
+            <ol id="explode-parts" class="explode-parts"></ol>
+            <p id="explode-detail" class="effects-hint" aria-live="polite"></p>
+          </div>
+          <div id="overview-effects">
+            <div class="effects-heading">
+              <h2 id="effects-title">Effects</h2>
+              <button type="button" id="effects-on" disabled>All on</button>
+              <button type="button" id="effects-off" disabled>All off</button>
+            </div>
+            <div id="effect-list"></div>
+            <p class="effects-hint">Expand a group to choose individual pumps, filters or pipe routes.</p>
+            <p class="effects-hint" id="tank-key" hidden>Dashed lines point to tanks hidden behind other parts.</p>
+          </div>
+          <div class="lesson-controls" id="exchanger-lessons" role="group" aria-label="Explanation step" hidden>
+            <button type="button" data-lesson="0" aria-pressed="false">Locate</button>
+            <button type="button" data-lesson="1" aria-pressed="false">Flow</button>
+            <button type="button" data-lesson="2" aria-pressed="true">Heat</button>
+          </div>
+
+          <div class="lesson-controls" id="pump-lessons" role="group" aria-label="Pump inspection" hidden>
+            <button type="button" data-pump-lesson="0" aria-pressed="false">Locate</button>
+            <button type="button" data-pump-lesson="1" aria-pressed="false">Section</button>
+            <button type="button" data-pump-lesson="2" aria-pressed="true">Flow</button>
+          </div>
+
+          <div class="lesson-controls" id="filter-lessons" role="group" aria-label="Filter inspection" hidden>
+            <button type="button" data-filter-lesson="0" aria-pressed="false">Locate</button>
+            <button type="button" data-filter-lesson="1" aria-pressed="false">Section</button>
+            <button type="button" data-filter-lesson="2" aria-pressed="true">Flow</button>
+          </div>
+
+          <div class="lesson-copy" aria-live="polite" hidden>
+            <h2 id="detail-title">Heat crosses the plates</h2>
+            <p id="detail-text">IT return cools from orange to gold. Primary water warms from blue to light blue. Each stream keeps its temperature colour through the turn and changes gradually along the next channel.</p>
+          </div>
+
+          <dl class="thermal-facts" id="exchanger-facts" aria-label="Illustrative readings for one exchanger" hidden>
+            <div class="cool-row">
+              <dt>Primary <small>Facility supply → return</small></dt>
+              <dd id="cool-temperatures">22.0 → 37.3 °C</dd>
+            </div>
+            <div class="hot-row">
+              <dt>Secondary <small>IT return → supply</small></dt>
+              <dd id="hot-temperatures">48.0 → 32.7 °C</dd>
+            </div>
+            <div class="heat-row">
+              <dt>Heat per exchanger</dt>
+              <dd id="heat-value">192.2 kW</dd>
+            </div>
+          </dl>
+
+          <dl class="thermal-facts pump-facts" id="pump-facts" aria-label="Installed pump details" hidden>
+            <div><dt>Selected pump</dt><dd id="selected-pump-name">Pump 1</dd></div>
+            <div><dt>Suction</dt><dd>Axial inlet</dd></div>
+            <div><dt>Discharge</dt><dd>Upward outlet</dd></div>
+          </dl>
+          <dl class="thermal-facts filter-facts" id="filter-facts" aria-label="Installed filter details" hidden>
+            <div><dt>Selected filter</dt><dd id="selected-filter-name">Angle filter 1</dd></div>
+            <div><dt>Circuit</dt><dd id="filter-circuit">Secondary · IT</dd></div>
+            <div><dt>Inlet</dt><dd id="filter-inlet">Axial connection</dd></div>
+            <div><dt>Outlet</dt><dd id="filter-outlet">Upward branch</dd></div>
+          </dl>
+          <dl class="thermal-facts tank-facts" id="tank-facts" aria-label="Reference vessel details" hidden>
+            <div><dt>Reference capacity</dt><dd id="tank-capacity">2 / 13 / 5 gal</dd></div>
+            <div><dt>Location</dt><dd id="tank-location">Three mounting bays</dd></div>
+            <div><dt>Review stage</dt><dd>Exterior geometry</dd></div>
+          </dl>
+          <div class="temperature-control">
+            <div class="temperature-heading">
+              <label for="hot-in">Hot inlet temperature</label>
+              <output id="hot-in-value" for="hot-in">48 °C</output>
+            </div>
+            <input id="hot-in" type="range" min="22" max="60" step="1" value="48">
+            <div class="range-endpoints" aria-hidden="true"><span>22 °C</span><span>60 °C</span></div>
+            <p id="thermal-status" role="status">Operating example at one exchanger.</p>
+          </div>
+
+          <details class="assumptions">
+            <summary>Operating assumptions</summary>
+            <p>The water flow is 3 kg/s in each circuit and the specific heat is 4.18 kJ/(kg·K). The example assumes a UA of 18 kW/K, steady counterflow and negligible heat loss.</p>
+          </details>
+        </section>
+      </div>
+      <footer class="page-footer">
+        <p>The supplied CDU model defines the pipe routes and port positions. The S-shaped section and operating values illustrate the flow.</p>
+        <a class="reference-link text-link" href="https://assets.alfalaval.com/documents/pcbab67dd/alfa-laval-cb210-product-leaflet-en-en.pdf" target="_blank" rel="noreferrer">
+          CB210 reference
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg>
+        </a>
+      </footer>
+    </main>
+  </div>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

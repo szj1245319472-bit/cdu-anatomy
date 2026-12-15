@@ -1,0 +1,28 @@
+{
+  "description": "Lossless gzip of overview.glb, split to fit GitHub file limits.",
+  "original": {
+    "bytes": 138536652,
+    "sha256": "cd0b3f6db0d193101b7c4b2339358dc2b7ffa432d9de23353400c9840acd7369"
+  },
+  "compressed": {
+    "bytes": 54383425,
+    "sha256": "317d0dccda0d67da8755317b6d5b7772d8b8473d962a0587b9f1b129678cd9b3"
+  },
+  "parts": [
+    {
+      "name": "overview.glb.gz.part-001",
+      "bytes": 19922944,
+      "sha256": "8f9bc423b1e6231922ffd8537bbd23b6a34d6af2d364e5ab5c6b403bc65dadfe"
+    },
+    {
+      "name": "overview.glb.gz.part-002",
+      "bytes": 19922944,
+      "sha256": "bfbc35ef6e28302185405af38917b5be963153dcf853673972483b19ecedcd44"
+    },
+    {
+      "name": "overview.glb.gz.part-003",
+      "bytes": 14537537,
+      "sha256": "8eae01cc0c134ce2f272b481cad7777fda60bd09ff9d48d243fb3514ce5f49b0"
+    }
+  ]
+}
