@@ -389,7 +389,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape' && isExploded()){e.p
 async function loadAssembly(){
   busy(true,'Loading the complete CDU…');
   try{
-    const gltf=await new GLTFLoader().loadAsync('./overview.glb?v=restored-drives',e=>{if(e.total)$('loading-text').textContent='Loading the complete CDU… '+Math.round(e.loaded/e.total*100)+'%';});assembly=gltf.scene;assembly.name='Original assembled CDU';assembly.updateMatrixWorld(true);
+    const modelBytes=Number(document.querySelector('meta[name="cdu-model-bytes"]')?.content);
+    const gltf=await new GLTFLoader().loadAsync('./overview.glb?v=restored-drives',e=>{
+      // Fetch streams report decoded bytes, while Content-Length can describe compressed bytes.
+      const total=modelBytes||e.total;
+      if(total){
+        const progress=Math.min(100,Math.floor(e.loaded/total*100));
+        $('loading-text').textContent=progress>=100?'Preparing the complete CDU…':'Loading the complete CDU… '+progress+'%';
+      }
+    });assembly=gltf.scene;assembly.name='Original assembled CDU';assembly.updateMatrixWorld(true);
     const cores=describeInstalledCores(T,assembly),coreByID=new Map(cores.map(c=>[c.id,c]));
     pumps=describeInstalledPumps(T,assembly);
     const pumpByID=new Map(pumps.map(pump=>[pump.id,pump]));

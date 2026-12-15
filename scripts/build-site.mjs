@@ -14,6 +14,10 @@ if (compressed.length !== manifest.compressed.bytes || sha256(compressed) !== ma
 const model = gunzipSync(compressed);
 if (model.length !== manifest.original.bytes || sha256(model) !== manifest.original.sha256) throw Error('Model verification failed');
 mkdirSync('_site', { recursive: true });
-for (const file of ['index.html', 'style.css', 'viewer.js']) copyFileSync(file, '_site/' + file);
+const index = readFileSync('index.html', 'utf8');
+const sizeTag = /(<meta name="cdu-model-bytes" content=")\d+("\s*\/?>)/;
+if (!sizeTag.test(index)) throw Error('Missing model size metadata');
+writeFileSync('_site/index.html', index.replace(sizeTag, (_, before, after) => before + model.length + after));
+for (const file of ['style.css', 'viewer.js']) copyFileSync(file, '_site/' + file);
 writeFileSync('_site/overview.glb', model);
 console.log('Built _site with verified original model, ' + model.length + ' bytes');
