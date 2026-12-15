@@ -17,7 +17,12 @@ mkdirSync('_site', { recursive: true });
 const index = readFileSync('index.html', 'utf8');
 const sizeTag = /(<meta name="cdu-model-bytes" content=")\d+("\s*\/?>)/;
 if (!sizeTag.test(index)) throw Error('Missing model size metadata');
-writeFileSync('_site/index.html', index.replace(sizeTag, (_, before, after) => before + model.length + after));
+const viewerTag = 'src="./viewer.js"';
+if (!index.includes(viewerTag)) throw Error('Missing viewer script');
+const viewerVersion = sha256(readFileSync('viewer.js')).slice(0, 12);
+const deployedIndex = index.replace(sizeTag, (_, before, after) => before + model.length + after)
+  .replace(viewerTag, 'src="./viewer.js?v=' + viewerVersion + '"');
+writeFileSync('_site/index.html', deployedIndex);
 for (const file of ['style.css', 'viewer.js']) copyFileSync(file, '_site/' + file);
 writeFileSync('_site/overview.glb', model);
 console.log('Built _site with verified original model, ' + model.length + ' bytes');
