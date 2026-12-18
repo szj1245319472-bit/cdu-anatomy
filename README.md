@@ -23,4 +23,4 @@ See THIRD_PARTY_NOTICES.md and THREE-LICENSE.txt for third-party notices.
 ## Contributors
 
 - **ATARO**: Project lead and viewer development with GPT and the Anatomy Skill.
-- **Tars (ChatGPT)**: AI collaborator for project documentation and the preview.
+- **GPT (Tars)**: AI collaborator for project documentation and the preview.
