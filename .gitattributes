@@ -1,0 +1,11 @@
+*.mjs text eol=lf
+*.json text eol=lf
+*.glsl text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.glb binary
+viewer.js -text
+assets/*.js -text
+# Preserve compiled third-party GLSL/verbatim license formatting, not source whitespace rules.
+assets/*.js -whitespace
+viewer/*.js text eol=lf

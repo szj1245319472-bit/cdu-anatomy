@@ -1,7 +1,7 @@
 {
   "name": "cdu-anatomy",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"
@@ -12,7 +12,8 @@
     "preview": "node scripts/serve.mjs"
   },
   "dependencies": {
-    "three": "0.186.0"
+    "three": "0.186.0",
+    "meshoptimizer": "1.1.1"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

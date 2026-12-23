@@ -1,4 +1,5 @@
 import { createSimplifiedScreen } from './filter-lod.mjs';
+import { yStrainerBore } from './filter-fluid.mjs';
 export { recoverCadScreen } from './filter-source.mjs';
 
 // Housings and transforms remain CAD-derived. A light cylindrical screen with
@@ -7,6 +8,26 @@ export const filterClipShader = `
 uniform float uFilterOpen, uFilterKind, uFilterRestore;
 uniform mat4 uFilterInverse;
 uniform vec2 uFilterCutNormal;
+bool filterElbowWindow(vec2 p, float tangentY, float side) {
+  // Follow the measured CAD bend all the way to its tangent. A rectangular
+  // end at y=.375 used to leave a casing band across the outlet elbow.
+  vec2 q = vec2(${yStrainerBore.bendRadius.toFixed(7)} - p.x, side * (p.y - tangentY));
+  float angle = clamp(atan(q.y, q.x), 0.0, ${yStrainerBore.angle.toFixed(10)});
+  vec2 centerline = ${yStrainerBore.bendRadius.toFixed(7)} * vec2(cos(angle), sin(angle));
+  // The CAD outside radius is 51 mm; this 52 mm aperture clears its wall.
+  return length(q - centerline) < .052;
+}
+bool filterOutletNeckWindow(vec2 p) {
+  // The -45 degree straight neck is a separate part of the same CAD housing.
+  // Continue the opening from the elbow tangent into the basket window.
+  vec2 elbowEnd = vec2(${(yStrainerBore.bendRadius*(1-Math.cos(yStrainerBore.angle))).toFixed(10)},
+    ${(yStrainerBore.outletTangentY-yStrainerBore.bendRadius*Math.sin(yStrainerBore.angle)).toFixed(10)});
+  vec2 q = p - elbowEnd;
+  float run = dot(q, vec2(.70710678, -.70710678));
+  float across = dot(q, vec2(.70710678));
+  // The neck is 151 mm long; the last 9 mm overlaps the basket aperture.
+  return run > -.002 && run < .160 && abs(across) < .052;
+}
 bool filterWindow(vec3 p) {
   if (uFilterKind < .5) {
     return p.z > -.252 && p.z < .354 && dot(p.xy, uFilterCutNormal) > .002 && length(p.xy) < .066;
@@ -16,7 +37,9 @@ bool filterWindow(vec3 p) {
   float across = dot(q, vec2(-.70710678, .70710678));
   bool basket = along > -.025 && along < .330 && abs(across) < .079;
   bool run = abs(p.x) < .052 && p.y > -.045 && p.y < .375;
-  return p.z > -.002 && (basket || run);
+  bool elbows = filterElbowWindow(p.xy, ${yStrainerBore.inletTangentY.toFixed(7)}, 1.0) ||
+    filterElbowWindow(p.xy, ${yStrainerBore.outletTangentY.toFixed(7)}, -1.0);
+  return p.z > -.002 && (basket || run || elbows || filterOutletNeckWindow(p.xy));
 }
 void filterClip(vec3 world) {
   if (uFilterOpen < .5) return;

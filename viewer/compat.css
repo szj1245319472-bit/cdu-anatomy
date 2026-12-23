@@ -1,0 +1,18 @@
+/* The published page's layout, fonts and controls come from style.css.
+   These selectors only adapt the existing lightweight part-introduction DOM. */
+.component-info{position:absolute;inset:0;pointer-events:none}
+.component-info>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.component-info>svg :is(path,circle){fill:none}
+.component-info>svg circle{fill:var(--paper)}
+.component-callout h2{display:block;padding-right:22px;color:var(--ink);font-size:inherit;font-weight:600;line-height:inherit}
+.component-kind{color:var(--muted);font-size:inherit;margin-bottom:.3rem}
+.component-description{font-size:inherit;line-height:inherit}
+
+/* Language control is independent of the 3D state and stays visible in both layouts. */
+.introduction { position:relative; }
+.introduction .breadcrumbs { min-height:2rem; padding-inline-end:6rem; display:flex; align-items:center; }
+.language-toggle { position:absolute; inset-inline-end:0; top:0; min-inline-size:4.4rem; min-block-size:2rem; padding:.3rem .65rem; border:1px solid var(--rule,#d5d7d6); border-radius:3px; background:transparent; color:var(--ink,#222); font:inherit; font-size:.8125rem; line-height:1.25; text-align:center; cursor:pointer; }
+.language-toggle:hover { background:rgba(120,120,120,.08); }
+.language-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:760px){ .language-toggle { top:.6rem; min-block-size:2.75rem; } .introduction .breadcrumbs { min-height:2rem; } }
+:lang(zh-CN) .figure-description, :lang(zh-CN) .explanation, :lang(zh-CN) .component-callout { overflow-wrap:anywhere; }

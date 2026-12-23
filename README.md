@@ -8,17 +8,23 @@ An interactive 3D demonstration of an OCP Deschutes CDU. It shows the installed 
 
 The model is based on OCP material. Developed by ATARO and GPT with the Anatomy Skill. The flow visuals, reconstructed tank exteriors and numerical values are educational illustrations.
 
+## Using the viewer
+
+[Open the live CDU Anatomy viewer](https://szj1245319472-bit.github.io/cdu-anatomy/). The system overview draws a lightweight, rotatable assembly first. Only the plate heat exchanger plays by default; pumps, filters, pipe flow, tank labels and the 15-group exploded view are opt-in. Systems that request reduced motion start paused.
+
+A fresh browser opens in **English**. Choose **中文** beside the heading for Simplified Chinese or **English** to switch back. The choice is stored only in the current browser; switching preserves selections, playback and the camera. Engineering values and units do not change.
+
 ## Run locally
 
-Node.js 22 or later is required. Restore and verify the original model and prepare the site with `npm run build:site`. Start the local server with `npm run preview`. The site is then available at http://127.0.0.1:4199/cdu-anatomy/.
+With Node.js 22.13 or later, run `npm run build:site` to assemble the checked-in assets, then `npm run preview`. Open http://127.0.0.1:4199/cdu-anatomy/. GitHub Pages serves the same project subpath.
 
-## Edit the viewer
+## Edit and rebuild
 
-Run `npm install` and `npm run build:viewer` after editing the modules. Commit the resulting `viewer.js` together with the source. The deployment workflow publishes the committed bundle, so it does not need to install dependencies.
+Run `npm ci` and `npm run build:viewer` after changing the editable sources in `viewer/`. Commit the updated entry, split chunks, and `web-assets.json` with the source. The Pages workflow verifies every browser asset and the lightweight model before publishing; deployment requires no dependency installation.
 
-The losslessly compressed model is split into three pieces. The site build verifies the SHA-256 checksums of every piece and of the restored GLB. GitHub Actions publishes the files in `_site` to GitHub Pages on a push to `main`.
+The 5,787,856-byte Meshopt-compressed overview is the only model served. The previously published full-resolution archive remains in the repository for provenance; it is not part of the Pages build or downloaded by the viewer. The illustrations and operating values are educational, not a substitute for engineering or maintenance instructions.
 
-See THIRD_PARTY_NOTICES.md and THREE-LICENSE.txt for third-party notices.
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [the Three.js license](THREE-LICENSE.txt).
 
 ## Contributors
 
