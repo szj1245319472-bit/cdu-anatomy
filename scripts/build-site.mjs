@@ -6,8 +6,9 @@ const verify=(e,b)=>{if(b.length!==e.bytes||hash(b)!==e.sha256)throw Error('Chec
 const model=raw(m.model.path);verify(m.model,model);const entry=m.files.find(f=>f.path==='viewer.js');if(!entry||entry.sha256.slice(0,12)!==m.version)throw Error('Entry signature mismatch');
 for(const f of m.files){if(!/^(viewer\.js|assets\/module-[A-Z0-9]+\.js)$/.test(f.path))throw Error('Invalid public path');const b=raw(f.path);verify(f,b);copy(f.path,b);}
 const template=raw('index.html').toString('utf8').replace(/\r\n/g,'\n');if(!template.includes('src="./viewer.js"')||!template.includes('</head>'))throw Error('Missing HTML binding');
-const html=template.replace(/(<meta name="cdu-model-bytes" content=")\d+(")/,(_,a,b)=>a+model.length+b).replace('</head>','  <link rel="preload" href="./overview-lite.glb" as="fetch" crossorigin>\n</head>').replace('src="./viewer.js"','src="./viewer.js?v='+m.version+'"');
-copy('index.html',html);copy('style.css',raw('style.css').toString('utf8')+'\n'+raw('viewer/compat.css').toString('utf8'));copy('overview-lite.glb',model);
+const css=raw('style.css').toString('utf8')+'\n'+raw('viewer/compat.css').toString('utf8');
+const html=template.replace('href="./style.css"','href="./style.css?v='+hash(css).slice(0,12)+'"').replace(/(<meta name="cdu-model-bytes" content=")\d+(")/,(_,a,b)=>a+model.length+b).replace('</head>','  <link rel="preload" href="./overview-lite.glb" as="fetch" crossorigin>\n</head>').replace('src="./viewer.js"','src="./viewer.js?v='+m.version+'"');
+copy('index.html',html);copy('style.css',css);copy('assets/mbrk-logo.png',raw('assets/mbrk-logo.png'));copy('overview-lite.glb',model);
 for(const p of ['THIRD_PARTY_NOTICES.md','THREE-LICENSE.txt','reference/package/LICENSE'])copy(p,raw(p));
 const old=resolve(site,'overview.glb');if(existsSync(old))unlinkSync(old);
 for(const file of readdirSync(resolve(site,'assets')))if(/^module-[A-Z0-9]+\.js$/.test(file)&&!m.files.some(x=>x.path==='assets/'+file))unlinkSync(resolve(site,'assets',file));

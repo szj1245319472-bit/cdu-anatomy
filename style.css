@@ -81,13 +81,26 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
   column-gap: var(--rail-gap);
   width: min(88rem, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
-  padding-top: var(--page-top);
+  padding-top: clamp(.625rem, .9vw, 1rem);
+}
+
+/* Above the navigation and model, a dedicated row keeps both attributions legible. */
+.project-masthead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-items: center;
+  margin-block-end: clamp(.5rem, .7vw, .75rem);
+}
+
+.project-brand-logo {
+  display: block;
+  width: min(100%, 8.875rem);
+  height: auto;
 }
 
 .model-credit {
-  position: absolute;
-  top: calc(var(--page-top) * .25);
-  left: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1099,10 +1112,14 @@ h1 {
     padding-top: 0;
   }
 
-  .model-credit {
-    position: static;
-    padding-top: .625rem;
+  .project-masthead {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .5rem;
+    padding-top: .75rem;
+    margin-bottom: .25rem;
   }
+
+  .project-brand-logo { width: 7.25rem; }
 
   main { scroll-margin-top: 7rem; }
 
