@@ -70,24 +70,18 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
 .page {
   position: relative;
   --gutter: clamp(1.125rem, 3.6vw, 4rem);
-  --page-max: 88rem;
   --page-top: clamp(1.75rem, 3.35vw, 3.75rem);
   --rail-width: clamp(8.5rem, 13vw, 12.25rem);
   --rail-gap: clamp(1.5rem, 3.5vw, 3.25rem);
-  --masthead-pad: clamp(.625rem, .9vw, 1rem);
-  --masthead-gap: clamp(.5rem, .7vw, .75rem);
-  --brand-slot: min(var(--rail-width), 8.875rem);
-  /* The masthead reserves the original 1833:473 logo box, not its painted size. */
-  --catalogue-top: calc(var(--masthead-pad) + var(--brand-slot) * 473 / 1833 + var(--masthead-gap));
   --notes-width: clamp(12.5rem, 21vw, 19rem);
   --column-gap: clamp(1.375rem, 3vw, 3.5rem);
   display: grid;
   grid-template-columns: var(--rail-width) minmax(0, 1fr);
   align-items: start;
   column-gap: var(--rail-gap);
-  width: min(var(--page-max), calc(100% - 2 * var(--gutter)));
+  width: min(88rem, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
-  padding-top: var(--masthead-pad);
+  padding-top: clamp(.625rem, .9vw, 1rem);
 }
 
 /* Above the navigation and model, a dedicated row keeps both attributions legible. */
@@ -97,12 +91,12 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
   grid-template-columns: var(--rail-width) minmax(0, 1fr);
   column-gap: var(--rail-gap);
   align-items: center;
-  margin-block-end: var(--masthead-gap);
+  margin-block-end: clamp(.5rem, .7vw, .75rem);
 }
 
 .project-brand-logo {
   display: block;
-  width: var(--brand-slot);
+  width: min(100%, 8.875rem);
   height: auto;
   /* Keep the surrounding layout in place while reducing the visible brand mark. */
   transform: scale(.8262);
@@ -136,39 +130,10 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
   transform: none;
 }
 
+/* Like the Effects panel, the catalogue stays in the document flow. */
 .catalogue {
+  position: static;
   min-width: 0;
-}
-
-/* Reserve the rail column in flow, but anchor its contents to the viewport
-   independently of the page, canvas and scrolling compositor. */
-@media (width > 42rem) {
-  .page > main { grid-area: 2 / 2; }
-
-  .catalogue {
-    position: fixed;
-    inset-block-start: var(--catalogue-top);
-    inset-inline-start: max(var(--gutter), calc((100% - var(--page-max)) / 2));
-    inline-size: var(--rail-width);
-    z-index: 1;
-    will-change: transform;
-    display: flex;
-    flex-direction: column;
-    max-height: calc(100vh - var(--catalogue-top) - .75rem);
-    max-height: calc(100dvh - var(--catalogue-top) - .75rem);
-  }
-
-  .catalogue > .wordmark {
-    align-self: flex-start;
-    flex: none;
-  }
-
-  .component-menu {
-    min-height: 0;
-    overflow-y: auto;
-  }
-
-  .component-menu a:focus-visible { outline-offset: -2px; }
 }
 
 .collection-toggle {
