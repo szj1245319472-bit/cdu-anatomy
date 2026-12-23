@@ -70,6 +70,7 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
 .page {
   position: relative;
   --gutter: clamp(1.125rem, 3.6vw, 4rem);
+  --page-max: 88rem;
   --page-top: clamp(1.75rem, 3.35vw, 3.75rem);
   --rail-width: clamp(8.5rem, 13vw, 12.25rem);
   --rail-gap: clamp(1.5rem, 3.5vw, 3.25rem);
@@ -84,7 +85,7 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
   grid-template-columns: var(--rail-width) minmax(0, 1fr);
   align-items: start;
   column-gap: var(--rail-gap);
-  width: min(88rem, calc(100% - 2 * var(--gutter)));
+  width: min(var(--page-max), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
   padding-top: var(--masthead-pad);
 }
@@ -136,14 +137,21 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
 }
 
 .catalogue {
-  position: sticky;
-  top: var(--catalogue-top);
   min-width: 0;
 }
 
-/* A short desktop scrolls only its list, leaving the wordmark anchored too. */
+/* Reserve the rail column in flow, but anchor its contents to the viewport
+   independently of the page, canvas and scrolling compositor. */
 @media (width > 42rem) {
+  .page > main { grid-area: 2 / 2; }
+
   .catalogue {
+    position: fixed;
+    inset-block-start: var(--catalogue-top);
+    inset-inline-start: max(var(--gutter), calc((100% - var(--page-max)) / 2));
+    inline-size: var(--rail-width);
+    z-index: 1;
+    will-change: transform;
     display: flex;
     flex-direction: column;
     max-height: calc(100vh - var(--catalogue-top) - .75rem);
