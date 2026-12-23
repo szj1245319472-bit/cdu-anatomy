@@ -99,7 +99,7 @@ button:disabled, input:disabled, .section-toggle:has(input:disabled) {
   width: min(100%, 8.875rem);
   height: auto;
   /* Keep the surrounding layout in place while reducing the visible brand mark. */
-  transform: scale(.972);
+  transform: scale(.8262);
   transform-origin: top left;
 }
 
