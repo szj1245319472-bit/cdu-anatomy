@@ -29,4 +29,4 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) and [the Three.js license](THR
 ## Contributors
 
 - **ATARO**: Project lead and viewer development with GPT and the Anatomy Skill.
-- **GPT (Tars)**: AI collaborator for project documentation and the preview.
+- **GPT (Tars)**: AI collaborator for development, model-loading optimization, interaction, bilingual UI, testing, and documentation ([OpenAI Codex](https://github.com/codex)).
